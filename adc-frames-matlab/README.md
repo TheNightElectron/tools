@@ -1,5 +1,30 @@
 # ADC Frames MATLAB 双通道录波解析工具
 
+## MATLAB R2017a 和 R2017b
+
+[下载 read_adc_frames_2017.m](https://raw.githubusercontent.com/TheNightElectron/tools/main/adc-frames-matlab/read_adc_frames_2017.m)。只需这一个文件。建议将它保存到英文路径，保留原文件名和 `.m` 扩展名。将 MATLAB 当前文件夹切换到脚本目录，执行
+
+```matlab
+setenv('FMCW_DAT', '')
+read_adc_frames_2017
+```
+
+选择 DAT 文件，确保同名 CSV 放在旁边。也可在编辑器中按 F5 运行整个文件。脚本末尾包含局部函数，请勿只选中前半段执行。使用默认 JVM，建议使用 64 位 MATLAB。
+
+要读前四帧，先在 `read_adc_frames_2017.m` 顶部设置 `firstFrame = 1;` 和 `numFrames = 4;`，保存后运行
+
+```matlab
+setenv('FMCW_DAT', 'G:\data\capture_001.dat')
+read_adc_frames_2017
+disp(selectedFrames)
+```
+
+请替换为自己的路径。下文示例中的 `read_adc_frames` 均换成 `read_adc_frames_2017`，其余变量和索引方法相同。2017 版使用英文图题和提示、`subplot` 和基础 CSV 读取选项。关闭图窗预览可将 `showPlots` 设为 `false` 并指定文件路径。下文的 `-batch` 用法仅针对新版。
+
+已在 R2024a 使用千帧录波读取首帧，并核对第 997～1000 帧。兼容版与原版的双路样本及所选帧表一致，四幅子图生成通过。尚未在 R2017a 或 R2017b 环境运行。
+
+## MATLAB R2024a
+
 [下载 read_adc_frames.m](https://raw.githubusercontent.com/TheNightElectron/tools/main/adc-frames-matlab/read_adc_frames.m) 即可使用。脚本读取 ADC_FRAMES 采集程序导出的原始波形和帧索引，按采集顺序拆分为两路 `int16` 列向量，保留全部原始码值。
 
 ## 读取第一帧
